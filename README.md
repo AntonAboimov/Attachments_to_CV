@@ -1,49 +1,50 @@
 # Attachments for CV
-В данном разделе представлены примеры запросов SQL.
 
-### _Файл: 1. Reg_bots_
+This section presents examples of SQL queries.
 
-Вывод цепочек пользователей от 10 чел., которые регистрировались подряд (время между регистрациями до 3х мин., id +1 или +2) и имеют одинаковые страну и язык.
-Выводится дата регистрации первого пользователя и длина цепочки 
+### _File: 1. Reg_bots_
 
+Identifies sequences of 10 or more users who registered consecutively (with no more than 3 minutes between registrations and user IDs increasing by 1 or 2) and share the same country and language.
 
-### _Файл: 2.1. Create_Tables_
-Создание таблиц для запроса в п. 2.2. (опционально)
+The output includes the registration date of the first user in the sequence and the length of the sequence.
 
-### _Файл: 2.2. Same_attribute_
+### _File: 2.1. Create_Tables_
 
-Вывод случаев, когда у разных пользователей (от 5 чел.) совпадает один из атрибутов (номер карты/адрес/IP).   
-Выводится:
-* атрибут
-* количество пользователей в данной группе с совпадающим атрибутом
-* последовательность пользователей обнаруженных в группе
-* дата первого попадания в базу с использованием данного атрибута пользователем
-* дата обновления по этому совпадению
+Creates tables required for the query in section 2.2 (optional).
 
-В отчет попадают только цепочки пользователей, у которых дата обновления (последнего пользователя) приходится на отчетную дату.
+### _File: 2.2. Same_attribute_
 
+Identifies cases where 5 or more different users share the same attribute (credit card number / address / IP address).
 
-### _Файл: 3. Payment_retry_
+The output includes:
+- Attribute;
+- Number of users in the group sharing the attribute;
+- Sequence of users identified in the group;
+- Date when the attribute was first used by a user in the database;
+- Date of the latest update related to this match.
 
-Вывод количества повторных платежей пользователей, которые они сделали из-за того, что прошлый платеж не удался.
-Распределение пользователей на три группы: «не смогли произвести оплату», «были как проблемные, так и успешные платежи», «проблемы с оплатой отсутствовали».
+Only sequences where the latest update (i.e. the addition of the last user) falls on the reporting date are included in the report.
 
+### _File: 3. Payment_retry_
 
-### _Файл: 4. Free_seats_&_Cumulative_pass-er_
+Calculates the number of retry payments made by users after their previous payment failed.
 
-Вывод количества свободных мест для каждого рейса, их % отношение к общему количеству мест в самолете.
-Вывод суммарного количества вывезенных пассажиров из каждого аэропорта на каждый день накопительным итогом.  
+Users are divided into three groups: "unable to complete payments", "both failed and successful payments", and "no payment issues".
 
+### _File: 4. Free_seats_&_Cumulative_pass-er_
 
-### _Файл: 5. Flight_destination_
+Shows the number of available seats for each flight and their percentage of the aircraft's total seating capacity.
 
-Расчет расстояния между аэропортами, связанными прямыми рейсами и сравнение с максимально допустимой дальностью полета самолетов, обслуживающих эти рейсы.
+Also calculates the cumulative number of passengers departing from each airport on each day.
 
+### _File: 5. Flight_destination_
 
-### _Файл: 6. TOP-1_rent_
+Calculates the distance between airports connected by direct flights and compares it with the maximum permitted flight range of the aircraft operating those routes.
 
-Вывод перечисленных ниже показателей в разрезе каждого магазина:
-* день, в который арендовали больше всего фильмов;
-* количество фильмов, взятых в аренду в этот день;
-* день, в который продали фильмов на наименьшую сумму;
-* сумму продажи в этот день.
+### _File: 6. TOP-1_rent_
+
+Provides the following metrics for each store:
+- The day with the highest number of rented films;
+- The number of films rented on that day;
+- The day with the lowest total film sales revenue;
+- The total sales revenue on that day.
